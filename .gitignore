@@ -1,0 +1,10 @@
+bin/
+build/
+tmp/
+*.tmp
+*.o
+*.bin
+*.att
+.DS_Store
+fixtures/c16/out/
+fixtures/om16/out/

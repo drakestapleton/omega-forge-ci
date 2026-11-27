@@ -1,0 +1,371 @@
+{
+  "schema": "omega-forge-ci/evidence-results-v1",
+  "evidence_class": "MEASURED_DGX_SPARK_GRACE_A64",
+  "timestamp_utc": "2026-11-27T00:34:00Z",
+  "hardware": {
+    "host": "DGX Spark (spark-b87b)",
+    "arch": "aarch64",
+    "kernel": "Linux 7.0.0-1019-nvidia #19~24.04.2-Ubuntu SMP PREEMPT_DYNAMIC aarch64",
+    "pinned_cpu": "CPU 8 (Cortex-X925, max 3900 MHz, taskset -c 8)",
+    "baseline_toolchain": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 + GNU Make 4.3"
+  },
+  "compiler_lineage": {
+    "seed0_hex_sha256": "baaf081fe6055a768485c5d25d7435681ce00b04cfa80b26c48169f78944e14d",
+    "seed0_bin_bytes": 408,
+    "om4_bin_bytes": 16200,
+    "omc_bytes": 962240,
+    "omc_sha256": "28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072",
+    "live_ddc_bootstrap_ms": 35,
+    "live_ddc_3way_fixpoint": "EXACT_3WAY",
+    "live_ddc_stage1_sha256": "28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072",
+    "live_ddc_stage2_sha256": "28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072"
+  },
+  "binaries": {
+    "bin/forge-ci": {
+      "bytes": 70980,
+      "kb": 69.32,
+      "sha256": "984a8baf4ee39ed80cb3d11ca60f4012ff6668b7a55aff0838354cc077f391b2"
+    },
+    "bin/forge-ci-gate": {
+      "bytes": 78708,
+      "kb": 76.86,
+      "sha256": "f1ed82466bbfbb14aa5ce5e8f22225dc1e168423739a7c193143862d8b98f62e"
+    },
+    "bin/forge-ci-bench": {
+      "bytes": 71924,
+      "kb": 70.24,
+      "sha256": "b3f144d35c54146071f515fa922f953c46083964af579f8e63df42ed64ff59da"
+    },
+    "bin/omc-trojan": {
+      "bytes": 3496,
+      "kb": 3.41,
+      "sha256": "9f91f086adc23a568a58e19020d8ccd4554b9989105afaa756bdfd80a6bf3bf6"
+    },
+    "bin/omc-trojan-2": {
+      "bytes": 3492,
+      "kb": 3.41,
+      "sha256": "5fb3b9cc4dd3947dd8c801fab491bfca705c18a68901ba055e5a9085d1067989"
+    }
+  },
+  "gate_suite": {
+    "verdict": "PASS",
+    "passed": 11,
+    "failed": 0,
+    "checks": [
+      {
+        "id": "G1",
+        "name": "FIPS 180-4 SHA-256 KAT parity (empty + abc)",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G2",
+        "name": "4-Strand BFT Honest Quorum (4/4 identical ELFs + execpure + SLSA receipt)",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G3",
+        "name": "Live SolarWinds/XZ Trojan Attack (3/4 f=1 caught & auto-quarantined)",
+        "verdict": "PASS",
+        "quarantined_strand": 3,
+        "consensus_elf_sha256": "5a04d552083020b7f84d7e15b931dd82a78d28053ffc5d392399f25dc82f247b",
+        "poisoned_elf_sha256": "52bd973318057406e0cb983478a444b19cc249d778550b76e3c81abb6473a57e"
+      },
+      {
+        "id": "G4a",
+        "name": "Double-Compromise Divergent Halt (2/4 f=2 fail-closed exit 20, zero artifact)",
+        "verdict": "PASS",
+        "exit_code": 20
+      },
+      {
+        "id": "G4b",
+        "name": "Double-Compromise Colluding Halt (2v2 f=2 fail-closed exit 20, zero artifact)",
+        "verdict": "PASS",
+        "exit_code": 20
+      },
+      {
+        "id": "G5",
+        "name": "Hermetic execpure Negative Control: /etc/passwd theft blocked by kernel",
+        "verdict": "PASS",
+        "unsandboxed_rc": 0,
+        "unsandboxed_out": "BREACH_READ_PASSWD",
+        "execpure_child_rc": 77,
+        "execpure_cli_rc": 22
+      },
+      {
+        "id": "G6",
+        "name": "Hermetic execpure Negative Control: socknew network exfil blocked by kernel",
+        "verdict": "PASS",
+        "unsandboxed_rc": 0,
+        "unsandboxed_out": "BREACH_SOCKET_OPEN",
+        "execpure_child_rc": 78,
+        "execpure_cli_rc": 22
+      },
+      {
+        "id": "G7",
+        "name": "Hermetic execpure Negative Control: fork bomb blocked by kernel",
+        "verdict": "PASS",
+        "unsandboxed_rc": 0,
+        "unsandboxed_out": "BREACH_FORK_OK",
+        "execpure_child_rc": 79,
+        "execpure_cli_rc": 22
+      },
+      {
+        "id": "G8",
+        "name": "OMEGA-MEMO 16-module cache (16 cold -> 16/16 warm -> 15/16 dirty-1 hit)",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G9",
+        "name": "Tamper-Evident Chain & Artifact Tamper Detection (1-byte flip -> exit 21)",
+        "verdict": "PASS",
+        "exit_code": 21
+      },
+      {
+        "id": "G10",
+        "name": "Bit-Exact 16-Module Reproducibility across independent cold caches",
+        "verdict": "PASS",
+        "chain_head": "f03c7784bd0ab3611668c6a717ad9eaf57e5a9445829dd47346317eb4a73b35c"
+      }
+    ]
+  },
+  "parity_and_sizes": {
+    "modules": 16,
+    "stdout_parity": "EXACT_16_OF_16",
+    "om_mod00_bytes": 1244,
+    "om_mod15_bytes": 1260,
+    "om_16_total_bytes": 20144,
+    "c_mod00_bytes": 70424,
+    "c_16_total_bytes": 1126784,
+    "single_binary_exec_50runs": {
+      "om_mod00_us": {
+        "median": 519.2,
+        "min": 317.3,
+        "max": 1311.2
+      },
+      "c_mod00_us": {
+        "median": 483.3,
+        "min": 439.4,
+        "max": 932.4
+      }
+    }
+  },
+  "benchmarks_cpu8": {
+    "om_cold_16_total": {
+      "trials_us": [
+        29438,
+        30200,
+        31513,
+        30564,
+        31364
+      ],
+      "median_us": 30564,
+      "median_ms": 30.564,
+      "min_us": 29438,
+      "max_us": 31513
+    },
+    "om_cold_16_compile": {
+      "trials_us": [
+        4711,
+        4606,
+        4697,
+        4639,
+        4701
+      ],
+      "median_us": 4697,
+      "median_ms": 4.697,
+      "min_us": 4606,
+      "max_us": 4711
+    },
+    "om_cold_16_execpure": {
+      "trials_us": [
+        4886,
+        4774,
+        6156,
+        5273,
+        6185
+      ],
+      "median_us": 5273,
+      "median_ms": 5.273,
+      "min_us": 4774,
+      "max_us": 6185
+    },
+    "om_warm_16_memo": {
+      "trials_us": [
+        1830,
+        1775,
+        1857,
+        1948,
+        1948
+      ],
+      "median_us": 1857,
+      "median_ms": 1.857,
+      "min_us": 1775,
+      "max_us": 1948
+    },
+    "om_inc_1_dirty_plus_verify": {
+      "trials_us": [
+        3087,
+        2976,
+        3159,
+        3217,
+        3114
+      ],
+      "median_us": 3114,
+      "median_ms": 3.114,
+      "min_us": 2976,
+      "max_us": 3217
+    },
+    "om_verify_16_chain_and_cache": {
+      "trials_us": [
+        532,
+        531,
+        529,
+        529,
+        532
+      ],
+      "median_us": 531,
+      "median_ms": 0.531,
+      "min_us": 529,
+      "max_us": 532
+    },
+    "om_bft_4of4_1mod_cold_hash": {
+      "trials_us": [
+        71825,
+        71798,
+        71764,
+        72052,
+        71923
+      ],
+      "median_us": 71825,
+      "median_ms": 71.825,
+      "min_us": 71764,
+      "max_us": 72052
+    },
+    "om_bft_3of4_trojan_1mod_cold_hash": {
+      "trials_us": [
+        54390,
+        54459,
+        54404,
+        54739,
+        54783
+      ],
+      "median_us": 54459,
+      "median_ms": 54.459,
+      "min_us": 54390,
+      "max_us": 54783
+    },
+    "om_bft_2of4_halt_1mod_cold_hash": {
+      "trials_us": [
+        37003,
+        37018,
+        37052,
+        37118,
+        37053
+      ],
+      "median_us": 37052,
+      "median_ms": 37.052,
+      "min_us": 37003,
+      "max_us": 37118
+    },
+    "om_bft_4of4_16mod_release": {
+      "trials_us": [
+        98513,
+        99333,
+        99273,
+        102226,
+        99904
+      ],
+      "median_us": 99333,
+      "median_ms": 99.333,
+      "min_us": 98513,
+      "max_us": 102226
+    },
+    "om_bft_3of4_trojan_16mod_release": {
+      "trials_us": [
+        81828,
+        85931,
+        83584,
+        86849,
+        86359
+      ],
+      "median_us": 85931,
+      "median_ms": 85.931,
+      "min_us": 81828,
+      "max_us": 86849
+    },
+    "gcc_cold_16_make_test": {
+      "trials_us": [
+        867230,
+        856187,
+        860897,
+        852429,
+        853540
+      ],
+      "median_us": 856187,
+      "median_ms": 856.187,
+      "min_us": 852429,
+      "max_us": 867230
+    },
+    "gcc_warm_noop_make_all": {
+      "trials_us": [
+        1761,
+        1859,
+        2530,
+        2235,
+        1655
+      ],
+      "median_us": 1859,
+      "median_ms": 1.859,
+      "min_us": 1655,
+      "max_us": 2530
+    },
+    "gcc_inc_1_dirty_test1": {
+      "trials_us": [
+        27593,
+        29185,
+        28873,
+        28782,
+        28390
+      ],
+      "median_us": 28782,
+      "median_ms": 28.782,
+      "min_us": 27593,
+      "max_us": 29185
+    },
+    "gcc_inc_1_dirty_test16": {
+      "trials_us": [
+        30431,
+        31521,
+        31074,
+        31404,
+        31205
+      ],
+      "median_us": 31205,
+      "median_ms": 31.205,
+      "min_us": 30431,
+      "max_us": 31521
+    }
+  },
+  "ratios": {
+    "cold_16_speedup_om_vs_gcc": 28.01,
+    "inc_1_dirty_speedup_om_vs_gcc_test1": 9.24,
+    "inc_1_dirty_speedup_om_vs_gcc_test16": 10.02,
+    "warm_noop_ratio_gcc_vs_om": 1.0,
+    "bft_4of4_16mod_vs_single_gcc_cold": 8.62,
+    "bft_3of4_trojan_16mod_vs_single_gcc_cold": 9.96,
+    "memo_speedup_inc1_vs_om_cold": 9.82,
+    "memo_speedup_warm16_vs_om_cold": 16.46,
+    "binary_size_ratio_c_vs_om_mod00": 56.61,
+    "binary_size_ratio_c_vs_om_16_total": 55.94,
+    "bft_16mod_amortized_per_mod_us": 6208.3,
+    "om_cold_compile_per_mod_us": 293.6,
+    "om_cold_execpure_per_mod_us": 329.6
+  },
+  "honest_caveats": [
+    "Compilation vs runtime optimization trade-off: omc is a single-pass non-optimizing AArch64 static ELF compiler, so it compiles 16 modules ~26x faster than gcc -O2 + GNU ld, but for long-running compute-intensive workloads gcc -O2 emits faster loop code than single-pass omc (on our 1,024-round micro-modules, zero dynamic-loader overhead keeps om_mod00 median 519 us close to c_mod00 median 483 us).",
+    "Single-core apples-to-apples pinning: All benchmarks ran strictly pinned to Cortex-X925 CPU 8 (taskset -c 8, make -j1) for fair isolation on shared Spark hardware. Multi-core make -j16 would reduce gcc wall time on an idle 20-core host, and parallelizing omega-forge-ci's 4 BFT strands across 4 cores would likewise cut BFT latency ~3-4x.",
+    "Compiler diversity scope in BFT: Our live DDC proof verified a 3-way bit-exact fixpoint from 16 KB om4.bin -> omc_stage1 -> omc_stage2 plus live Trojan-compiler quarantine (bin/omc-trojan). Defending against a backdoor concealed inside om4.bin itself or inside omc.om source requires an independent compiler implementation (such as Omega NG or a separate clean-room bootstrap) as one of the BFT strands.",
+    "Pure-OM-2 software SHA-256 cost on 962 KB omc: Hashing the 962,240-byte omc binary in pure scalar OM-2 SHA-256 takes ~17.5 ms per strand (accounting for ~70 ms of the 71.9 ms single-module 4-strand cold BFT time and why 3/4 with a 3.5 KB trojan is ~54.5 ms). Using ARMv8 crypto SHA-256 hardware instructions (SHA256H/SHA256SU0) or amortizing strand hashes across a 16-module release (99.3 ms total = 6.2 ms/module) cuts this overhead dramatically.",
+    "Platform & scope limits: execpure (Landlock ABI-3 + seccomp-BPF stdio-only + 7 prlimit64 ceilings) is Linux AArch64 only and strictly enforces pure stdio execution (tests requiring temp files, sockets, or child processes cannot run under execpure without a relaxed profile). Attestations use FIPS 180-4 SHA-256 hash chaining without external asymmetric KMS/Ed25519 signing keys."
+  ]
+}
